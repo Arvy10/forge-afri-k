@@ -18,6 +18,14 @@ export const metadata: Metadata = {
   alternates: { canonical: "/programme" },
 };
 
+/** Légendes neutres : une photo passée n'est jamais présentée comme l'événement à venir. */
+const LEGENDES: Record<string, { alt: string; legende: string }> = {
+  marche: {
+    alt: "Des membres de l'équipe devant la gare centrale du CFCO, à Pointe-Noire",
+    legende: "L'équipe devant la gare centrale du CFCO, à Pointe-Noire.",
+  },
+};
+
 export default function ProgrammePage() {
   return (
     <>
@@ -84,12 +92,23 @@ export default function ProgrammePage() {
                     )}
                   </div>
                   {hasPhoto && (
-                    <Photo
-                      slot={e.id}
-                      alt={e.titre}
-                      className={`aspect-[4/3] self-start ${n % 2 ? "lg:order-first" : ""}`}
-                      empty={false}
-                    />
+                    <figure className={`self-start ${n % 2 ? "lg:order-first" : ""}`}>
+                      <Photo
+                        slot={e.id}
+                        alt={LEGENDES[e.id]?.alt ?? e.titre}
+                        className={
+                          e.id === "marche"
+                            ? "mx-auto aspect-[4/5] max-w-sm lg:max-w-none"
+                            : "aspect-[4/3]"
+                        }
+                        empty={false}
+                      />
+                      {LEGENDES[e.id] && (
+                        <figcaption className="s-muted mt-2 text-sm">
+                          {LEGENDES[e.id]!.legende}
+                        </figcaption>
+                      )}
+                    </figure>
                   )}
                 </div>
               </R>
@@ -102,6 +121,12 @@ export default function ProgrammePage() {
         <div className="s-wrap grid gap-8 md:grid-cols-2">
           <R>
             <article className="s-card h-full !bg-[#f6f1e4]">
+              <Photo
+                slot="reunion"
+                alt="Une réunion d'équipe de Forge Afri'K autour de tables en U"
+                className="mb-6 aspect-[16/9]"
+                empty={false}
+              />
               <p className="s-eyebrow mb-3">{REUNION_DIMANCHE_PAGE.sous}</p>
               <h2 className="s-title text-3xl">{REUNION_DIMANCHE_PAGE.titre}</h2>
               <p className="mt-3">{REUNION_DIMANCHE_PAGE.texte}</p>

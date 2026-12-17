@@ -50,6 +50,7 @@ const d = (n: number) => ({ "--d": n }) as React.CSSProperties;
 
 export default function HomePage() {
   const hasHero = photoUrl("hero") !== null;
+  const hasReunion = photoUrl("reunion") !== null;
   return (
     <>
       {/* ---------- Bandeau principal ---------- */}
@@ -88,7 +89,7 @@ export default function HomePage() {
             {hasHero ? (
               <Photo
                 slot="hero"
-                alt="L'équipe de Forge Afri'K"
+                alt="L'équipe de Forge Afri'K sur la plage"
                 priority
                 sizes="(min-width: 1024px) 440px, 90vw"
                 className="relative aspect-[4/5]"
@@ -277,16 +278,28 @@ export default function HomePage() {
 
       {/* ---------- Réunions du dimanche ---------- */}
       <section className="s-white py-12 md:py-16">
-        <R className="s-wrap grid items-center gap-6 md:grid-cols-[1fr_auto]">
+        <R
+          className={`s-wrap grid items-center gap-8 ${hasReunion ? "lg:grid-cols-[1.1fr_1fr] lg:gap-14" : "md:grid-cols-[1fr_auto]"}`}
+        >
           <div>
             <p className="s-eyebrow mb-3">Chaque dimanche après-midi</p>
             <h2 className="s-title s-h2">{REUNION_DIMANCHE.titre}</h2>
             <p className="s-lead mt-4">{REUNION_DIMANCHE.texte}</p>
             <p className="mt-3 font-bold">{REUNION_DIMANCHE.lieu}</p>
+            <p className="mt-6">
+              <Link href="/contact#formulaire" className="s-btn s-btn-primary">
+                Je viens un dimanche
+              </Link>
+            </p>
           </div>
-          <Link href="/contact#formulaire" className="s-btn s-btn-primary">
-            Je viens un dimanche
-          </Link>
+          {hasReunion && (
+            <Photo
+              slot="reunion"
+              alt="Une réunion d'équipe de Forge Afri'K autour de tables en U"
+              className="aspect-[4/3]"
+              empty={false}
+            />
+          )}
         </R>
       </section>
 

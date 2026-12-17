@@ -6,6 +6,7 @@ Nom du fichier = emplacement sur le site (.webp, .jpg, .png ou .avif) :
   marche                   Programme : marche culturelle
   to-tonga                 Programme : To Tonga
   sommet                   Programme : Sommet
+  reunion                  Accueil et Programme : réunion d'équipe
   porteuse                 Qui sommes-nous : portrait de Madzouka Fortunée Maryse
   equipe                   Qui sommes-nous : photo d'équipe
   lecon-2026               Réalisations : leçon d'architecture de mai 2026

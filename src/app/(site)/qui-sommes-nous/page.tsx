@@ -113,7 +113,7 @@ export default function QuiSommesNousPage() {
                 <Photo
                   slot="porteuse"
                   alt={PORTEUSE.nom}
-                  className="aspect-[4/5]"
+                  className="aspect-[4/5] [&_img]:object-[50%_25%]"
                   sizes="(min-width: 1024px) 400px, 100vw"
                 />
               )}
@@ -243,7 +243,7 @@ export default function QuiSommesNousPage() {
               <Photo
                 slot="equipe"
                 alt="L'équipe de Forge Afri'K"
-                className="aspect-[16/9]"
+                className="aspect-[5/4] sm:aspect-[16/9] [&_img]:object-[50%_28%]"
                 sizes="(min-width: 1024px) 1100px, 100vw"
               />
             </R>
