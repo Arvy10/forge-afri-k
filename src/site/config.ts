@@ -13,7 +13,6 @@ export const SITE = {
     "formation jeunes Pointe-Noire",
     "matériaux locaux",
     "salle de classe rurale",
-    "sponsoring",
     "Sommet Brazzaville",
   ],
 } as const;
@@ -41,7 +40,6 @@ export const NAV: NavItem[] = [
   { href: "/", label: "Accueil" },
   { href: "/qui-sommes-nous", label: "Qui sommes-nous" },
   { href: "/programme", label: "Programme" },
-  { href: "/partenaires", label: "Partenaires" },
   { href: "/contact", label: "Contact" },
 ];
 

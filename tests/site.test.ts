@@ -139,17 +139,18 @@ describe("ce qu'il ne faut jamais écrire", () => {
   });
 });
 
-describe("formules de partenariat", () => {
-  it("montants officiels, dans l'ordre", () => {
-    expect(content.FORMULES.map((f) => [f.nom, f.montant])).toEqual([
-      ["Bronze", 1_000_000],
-      ["Argent", 2_000_000],
-      ["Or", 3_000_000],
-      ["Diamant", 5_000_000],
-    ]);
+describe("pas de partenariat ni de sponsoring (dossiers déjà déposés)", () => {
+  it("aucun appel à devenir partenaire ni à sponsoriser", () => {
+    expect(allText()).not.toMatch(
+      /devenir partenaire|dossier de sponsoring|FCFA|Bronze|Diamant|Soutenir le chantier/i,
+    );
+    expect(NAV.map((n) => n.href)).not.toContain("/partenaires");
   });
-  it("les montants s'écrivent avec des espaces insécables", () => {
-    expect(content.formatFcfa(1_000_000)).toBe("1\u00a0000\u00a0000\u00a0FCFA");
+  it("le code des pages et des composants ne renvoie plus vers /partenaires", () => {
+    expect(pageSources()).not.toMatch(/\/partenaires|Devenir partenaire/);
+  });
+  it("le formulaire ne propose plus « partenariat »", () => {
+    expect(content.INTERETS.map((i) => i.value)).not.toContain("partenariat");
   });
 });
 
@@ -173,14 +174,8 @@ describe("contacts et réseaux : rien d'inventé", () => {
 });
 
 describe("navigation et formulaire", () => {
-  it("le menu a les cinq pages prévues", () => {
-    expect(NAV.map((n) => n.label)).toEqual([
-      "Accueil",
-      "Qui sommes-nous",
-      "Programme",
-      "Partenaires",
-      "Contact",
-    ]);
+  it("le menu a les quatre pages prévues", () => {
+    expect(NAV.map((n) => n.label)).toEqual(["Accueil", "Qui sommes-nous", "Programme", "Contact"]);
   });
   it("les boutons de participation pointent vers un intérêt connu du formulaire", () => {
     const valeurs = new Set<string>(content.INTERETS.map((i) => i.value));

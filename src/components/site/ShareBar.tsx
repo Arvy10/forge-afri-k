@@ -16,7 +16,7 @@ export function ShareBar() {
   const whatsapp = `https://wa.me/?text=${encodeURIComponent(`${text} ${url}`)}`;
   const facebook = `https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(url)}`;
   const item =
-    "inline-flex min-h-11 items-center gap-2 rounded-full border border-[#f6f1e4]/35 px-4 text-sm font-semibold text-[#f6f1e4] transition-colors hover:bg-[#f6f1e4] hover:text-[#1b3409]";
+    "inline-flex min-h-11 items-center gap-2 rounded-full px-3 text-sm font-semibold text-[#f6f1e4] transition-colors hover:bg-[#f6f1e4] hover:text-[#1b3409]";
 
   async function copy() {
     try {
@@ -34,9 +34,10 @@ export function ShareBar() {
   }
 
   return (
-    <div className="flex flex-wrap items-center gap-2.5">
+    <div className="flex flex-wrap items-center gap-1">
       <span className="flex items-center gap-2 text-sm font-semibold">
-        <Share2 aria-hidden className="size-4" /> Partager cette page
+        <Share2 aria-hidden className="size-4" />
+        <span className="sr-only sm:not-sr-only">Partager</span>
       </span>
       <a className={item} href={whatsapp} target="_blank" rel="noopener noreferrer">
         WhatsApp<span className="sr-only"> (s&apos;ouvre dans un nouvel onglet)</span>

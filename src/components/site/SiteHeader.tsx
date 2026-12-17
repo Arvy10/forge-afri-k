@@ -41,7 +41,7 @@ export function SiteHeader({ nav }: { nav: NavItem[] }) {
       </a>
       <nav
         aria-label="Navigation principale"
-        className="s-glass s-in mx-auto flex h-16 max-w-6xl items-center justify-between gap-2 rounded-full pr-2 pl-2.5"
+        className="s-glass s-in s-navbar mx-auto flex max-w-6xl items-center justify-between gap-2 rounded-full pr-2 pl-2.5"
       >
         <Link
           href="/"
@@ -70,10 +70,10 @@ export function SiteHeader({ nav }: { nav: NavItem[] }) {
 
         <div className="flex items-center gap-1.5">
           <Link
-            href="/partenaires"
+            href="/contact"
             className="s-btn s-btn-primary !min-h-11 !px-4 !py-2 text-sm sm:!px-5"
           >
-            Devenir partenaire
+            Nous contacter
           </Link>
           <button
             type="button"
@@ -124,11 +124,11 @@ export function SiteHeader({ nav }: { nav: NavItem[] }) {
             ))}
           </ul>
           <Link
-            href="/partenaires"
+            href="/contact"
             className="s-btn s-btn-cream mt-auto"
             onClick={() => setOpen(false)}
           >
-            Devenir partenaire
+            Nous contacter
           </Link>
         </div>
       )}

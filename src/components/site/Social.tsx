@@ -64,36 +64,43 @@ function entries(): Entry[] {
   return list;
 }
 
-/** Liens vers les comptes officiels. Un compte sans adresse confirmée s'affiche sans lien (rien n'est inventé). */
+/**
+ * Liens vers les comptes officiels. Un compte sans adresse confirmée s'affiche sans lien (rien n'est inventé).
+ * `compact` : seulement des icônes rondes pour les comptes qui ont une adresse (pied de page).
+ */
 export function SocialLinks({
   tone = "light",
+  compact = false,
   className,
 }: {
   tone?: "light" | "dark";
+  compact?: boolean;
   className?: string;
 }) {
-  const base =
-    "inline-flex min-h-12 items-center gap-2.5 rounded-full border-2 px-5 font-semibold transition-[transform,background-color,color] duration-300";
+  const base = compact
+    ? "inline-flex size-11 items-center justify-center rounded-full border-2 transition-[transform,background-color,color] duration-300"
+    : "inline-flex min-h-12 items-center gap-2.5 rounded-full border-2 px-5 font-semibold transition-[transform,background-color,color] duration-300";
   const toneLink =
     tone === "dark"
       ? "border-[#f6f1e4] text-[#f6f1e4] hover:bg-[#f6f1e4] hover:text-[#1b3409]"
       : "border-[#1b3409] text-[#1b3409] hover:bg-[#1b3409] hover:text-[#f6f1e4]";
   const toneStatic =
     tone === "dark" ? "border-[#f6f1e4]/40 text-[#f6f1e4]" : "border-[#d9d2ba] text-[#1b3409]";
+  const list = compact ? entries().filter((e) => e.url) : entries();
   return (
     <ul className={cn("flex flex-wrap gap-3", className)}>
-      {entries().map((e) => (
+      {list.map((e) => (
         <li key={e.key}>
           {e.url ? (
             <a
               href={e.url}
               target="_blank"
               rel="noopener noreferrer"
+              aria-label={`${e.label} (s'ouvre dans un nouvel onglet)`}
               className={cn(base, toneLink, "hover:-translate-y-0.5")}
             >
               {e.icon}
-              {e.label}
-              <span className="sr-only"> (s&apos;ouvre dans un nouvel onglet)</span>
+              {!compact && e.label}
             </a>
           ) : (
             <span className={cn(base, toneStatic)}>

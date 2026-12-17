@@ -1,22 +1,10 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import {
-  ArrowRight,
-  CalendarDays,
-  GraduationCap,
-  Hammer,
-  HeartHandshake,
-  Handshake,
-  Lightbulb,
-  Megaphone,
-  Package,
-  Users,
-} from "lucide-react";
+import { ArrowRight, GraduationCap, Hammer, Users } from "lucide-react";
 import { CountUp } from "@/components/site/CountUp";
 import { NextEvent } from "@/components/site/NextEvent";
 import { Photo, photoUrl } from "@/components/site/Photo";
 import { R, Reserve, SectionHead } from "@/components/site/Section";
-import { SocialLinks } from "@/components/site/Social";
 import { Gear } from "@/components/ui/Gear";
 import { LogoPlate } from "@/components/ui/Logo";
 import { ACTUALITES } from "@/site/actualites";
@@ -36,16 +24,6 @@ import {
 export const metadata: Metadata = { title: { absolute: SITE.titre } };
 
 const PILIER_ICONES = { former: GraduationCap, construire: Hammer, rassembler: Users } as const;
-const PARTICIPER_ICONES = {
-  communaute: Users,
-  ambassadeur: Megaphone,
-  activites: CalendarDays,
-  competences: Lightbulb,
-  benevole: HeartHandshake,
-  projet: Package,
-  partenaire: Handshake,
-} as const;
-
 const d = (n: number) => ({ "--d": n }) as React.CSSProperties;
 
 export default function HomePage() {
@@ -71,11 +49,11 @@ export default function HomePage() {
               République du Congo.
             </p>
             <div className="s-in flex flex-col gap-3 sm:flex-row" style={d(3)}>
-              <Link href="/programme" className="s-btn s-btn-primary">
-                Découvrir le programme <ArrowRight aria-hidden className="size-5" />
+              <Link href="/qui-sommes-nous" className="s-btn s-btn-primary">
+                Découvrir qui nous sommes <ArrowRight aria-hidden className="size-5" />
               </Link>
-              <Link href="/partenaires" className="s-btn s-btn-ghost">
-                Devenir partenaire
+              <Link href="/programme" className="s-btn s-btn-ghost">
+                Voir le programme
               </Link>
             </div>
             <NextEvent />
@@ -169,14 +147,11 @@ export default function HomePage() {
               ))}
             </ul>
             <Reserve>{VEDETTE.reserve}</Reserve>
-            <div className="mt-7 flex flex-col gap-3 sm:flex-row">
+            <p className="mt-7">
               <Link href="/programme#salle-de-classe" className="s-btn s-btn-cream">
                 Voir le projet <ArrowRight aria-hidden className="size-5" />
               </Link>
-              <Link href="/partenaires" className="s-btn s-btn-ghost-cream">
-                Soutenir le chantier
-              </Link>
-            </div>
+            </p>
           </R>
           <R d={2}>
             <Photo
@@ -240,38 +215,20 @@ export default function HomePage() {
       </section>
 
       {/* ---------- Participer ---------- */}
-      <section className="s-section">
+      <section className="s-section !pb-6">
         <div className="s-wrap">
-          <SectionHead eyebrow="Participer" title="Il y a une place pour vous.">
-            Étudiant, professionnel, entreprise ou institution : choisissez la façon dont vous
-            voulez prendre part à Forge Afri&apos;K.
-          </SectionHead>
-          <ul className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-            {PARTICIPER.map((p, n) => {
-              const Icon = PARTICIPER_ICONES[p.id as keyof typeof PARTICIPER_ICONES];
-              const href = p.href ?? `/contact?interet=${p.interet}#formulaire`;
-              return (
-                <R as="li" key={p.id} d={n % 3}>
-                  <Link
-                    href={href}
-                    className="s-card s-card-hover group flex h-full flex-col gap-3 !p-5"
-                  >
-                    <span className="s-icon">
-                      <Icon aria-hidden className="size-6" />
-                    </span>
-                    <span className="s-h3">{p.titre}</span>
-                    <span className="s-muted text-[0.98rem]">{p.texte}</span>
-                    <span className="mt-auto inline-flex items-center gap-2 pt-2 font-bold">
-                      {p.href ? "En savoir plus" : "Nous écrire"}
-                      <ArrowRight
-                        aria-hidden
-                        className="size-4 transition-transform group-hover:translate-x-1"
-                      />
-                    </span>
-                  </Link>
-                </R>
-              );
-            })}
+          <SectionHead eyebrow="Participer" title="Il y a une place pour vous." />
+          <ul className="flex flex-wrap gap-3">
+            {PARTICIPER.map((p, n) => (
+              <R as="li" key={p.id} d={n}>
+                <Link
+                  href={p.href ?? `/contact?interet=${p.interet}#formulaire`}
+                  className="s-btn s-btn-ghost !min-h-12 !px-5"
+                >
+                  {p.titre}
+                </Link>
+              </R>
+            ))}
           </ul>
         </div>
       </section>
@@ -339,13 +296,9 @@ export default function HomePage() {
             <Link href="/contact" className="s-btn s-btn-cream">
               Nous contacter
             </Link>
-            <Link href="/partenaires" className="s-btn s-btn-ghost-cream">
-              Devenir partenaire
+            <Link href="/programme" className="s-btn s-btn-ghost-cream">
+              Voir le programme
             </Link>
-          </div>
-          <div className="grid justify-items-center gap-3">
-            <p className="s-eyebrow">Suivez-nous</p>
-            <SocialLinks tone="dark" className="justify-center" />
           </div>
         </R>
       </section>

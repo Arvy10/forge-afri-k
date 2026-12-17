@@ -10,7 +10,7 @@ Outil de travail d'équipe, pensé pour le **téléphone** : mon espace (mes tâ
 
 ## 0. Le site vitrine (public)
 
-Site sans base de données, sans compte : cinq pages (Accueil, Qui sommes-nous, Programme, Partenaires, Contact), plus une page Actualités qui n'apparaît que s'il y a de vraies actualités. Textes dans `src/site/content.ts`, coordonnées et menu dans `src/site/config.ts`, composants dans `src/components/site/`, pages dans `src/app/(site)/`.
+Site sans base de données, sans compte : quatre pages (Accueil, Qui sommes-nous, Programme, Contact), plus une page Actualités qui n'apparaît que s'il y a de vraies actualités. Textes dans `src/site/content.ts`, coordonnées et menu dans `src/site/config.ts`, composants dans `src/components/site/`, pages dans `src/app/(site)/`.
 
 - **Espace équipe en pause** : tant que la variable `ESPACE_EQUIPE` ne vaut pas `1`, toutes les adresses de l'espace équipe (`/acces`, `/accueil`, `/calendrier`…) répondent « page introuvable » et rien n'est lu en base. Pour le rouvrir : `ESPACE_EQUIPE=1` (et appliquer les migrations en attente, voir section 3).
 - **Photos** : déposer les vraies photos dans `public/photos/` (noms prévus dans `public/photos/LISEZ-MOI.txt`) ; tout fichier du dossier `public/photos/galerie/` apparaît dans « En images ». Tant qu'une photo manque, un fond aux couleurs du programme s'affiche : aucune image inventée.
@@ -27,7 +27,7 @@ Code d'accès commun  →  « Qui es-tu ? »  →  Mon espace
 Mode administrateur : second code ; « Rester administrateur sur cet appareil » = 30 jours, sinon 12 heures
 ```
 
-- **Site vitrine public** (`/`, `/qui-sommes-nous`, `/programme`, `/partenaires`, `/contact`) : voir la section « 0. Le site vitrine ». L'écran du code d'accès a un bouton « Retour à l'accueil » vers `/`. Le parcours de l'équipe est : code → « Qui es-tu ? » → espace (`/accueil`).
+- **Site vitrine public** (`/`, `/qui-sommes-nous`, `/programme`, `/contact`) : voir la section « 0. Le site vitrine ». L'écran du code d'accès a un bouton « Retour à l'accueil » vers `/`. Le parcours de l'équipe est : code → « Qui es-tu ? » → espace (`/accueil`).
 - Le code est vérifié **côté serveur**. Il n'est jamais dans le code source ni envoyé au navigateur. Il vient de la variable `ACCESS_CODE`, ou — dès que l'admin le change dans **Réglages** — d'une **empreinte bcrypt** stockée dans `pc_settings`.
 - Si le code est bon, le serveur pose un **cookie signé** (`pc_session`, JWT HS256 via `jose`) : `httpOnly`, `secure` (en production), `sameSite=lax`, **30 jours**. Le mode administrateur est un second cookie (`pc_admin`) : **30 jours** si la case « Rester administrateur sur cet appareil » est cochée (par défaut), sinon **12 heures**. L'administrateur garde en plus sa propre fiche de membre (tâches, rôle) : choisir « qui il est » ne le fait jamais perdre le mode administrateur.
 - **Limite d'essais** : 5 codes faux → blocage de 5 minutes, **par adresse IP** (enregistrée seulement sous forme d'empreinte salée, table `pc_login_attempts`). Même règle pour le code administrateur.

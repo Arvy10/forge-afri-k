@@ -225,151 +225,11 @@ export const POLES = [
 ] as const;
 
 /* ------------------------------------------------------------------ */
-/* Partenaires                                                         */
-/* ------------------------------------------------------------------ */
-
-export const POURQUOI_PARTENAIRE = {
-  intro:
-    "S'associer à une initiative porteuse d'avenir. Contribuer activement au développement de la République du Congo en accompagnant la formation des jeunes, en favorisant leur insertion professionnelle et en soutenant la réalisation de projets éducatifs et communautaires à impact durable.",
-  raisons: [
-    {
-      titre: "Valoriser votre responsabilité sociétale",
-      texte:
-        "Contribuer à l'éducation, au développement durable et à l'innovation architecturale locale.",
-    },
-    {
-      titre: "Soutenir l'économie circulaire et locale",
-      texte:
-        "Promouvoir les matériaux locaux et recyclés, adaptés au contexte climatique et culturel africain.",
-    },
-  ],
-} as const;
-
-export const SOUTIEN_POSSIBLE = {
-  titre: "Ce que votre soutien rend possible",
-  phrases: [
-    "Former des jeunes par la pratique",
-    "Construire des équipements utiles",
-    "Rassembler les acteurs de l'innovation",
-  ],
-  suivi:
-    "Un suivi rigoureux : fiches hebdomadaires, comptes rendus et bilans. Vous savez où va votre soutien.",
-} as const;
-
-export const LEVIERS = [
-  {
-    id: "financier",
-    titre: "Accompagnement financier",
-    texte: "Financement des chantiers, des formations et des événements.",
-  },
-  {
-    id: "nature",
-    titre: "Soutien en nature",
-    texte:
-      "Matériaux (ciment, sable, gravier, briques, fer à béton, bois, tôles), outillage, équipements de protection (casques, gants, chaussures de sécurité), transport (bus, minibus, camions, carburant), fournitures scolaires, repas, eau potable, collations.",
-  },
-  {
-    id: "technique",
-    titre: "Accompagnement technique",
-    texte: "Experts, encadrement des ateliers, mentorat, transfert de savoir-faire.",
-  },
-] as const;
-
-export type Formule = {
-  id: "bronze" | "argent" | "or" | "diamant";
-  nom: string;
-  montant: number;
-  /** Ce que la formule ajoute à la précédente. */
-  inclut: string[];
-  herite?: string;
-  accroche: string;
-};
-
-export const FORMULES: Formule[] = [
-  {
-    id: "bronze",
-    nom: "Bronze",
-    montant: 1_000_000,
-    accroche: "Engagement pour la jeunesse",
-    inclut: [
-      "Formation des jeunes ambassadeurs",
-      "Fournitures et supports pédagogiques",
-      "Ateliers pratiques et activités éducatives",
-    ],
-  },
-  {
-    id: "argent",
-    nom: "Argent",
-    montant: 2_000_000,
-    accroche: "Bronze, plus la formation technique",
-    herite: "Bronze",
-    inclut: [
-      "Formations techniques et masterclass",
-      "Déplacements et visites de chantier",
-      "Outillage et équipements de formation",
-      "Valorisation du patrimoine local",
-    ],
-  },
-  {
-    id: "or",
-    nom: "Or",
-    montant: 3_000_000,
-    accroche: "Argent, plus la construction",
-    herite: "Argent",
-    inclut: [
-      "Contribution directe à la construction d'une salle de classe rurale",
-      "Matériaux et équipements de sécurité",
-      "Chantiers-écoles",
-      "Expérimentation des matériaux locaux",
-    ],
-  },
-  {
-    id: "diamant",
-    nom: "Diamant",
-    montant: 5_000_000,
-    accroche: "Or, plus l'ambition du Sommet",
-    herite: "Or",
-    inclut: [
-      "Équipement des infrastructures éducatives",
-      "Mentorat et professionnalisation",
-      "Solutions architecturales innovantes",
-      "Organisation du Sommet 2027",
-      "Réflexions stratégiques sur les futurs projets",
-    ],
-  },
-];
-
-export const POUR_TOUS = {
-  titre: "Pour tous les partenaires",
-  points: [
-    "Reconnaissance officielle de l'engagement",
-    "Logo sur l'ensemble des supports de communication du programme",
-    "Invitations aux événements",
-    "Suivi transparent des actions : rapports d'activités, bilans financiers et indicateurs d'impact",
-  ],
-} as const;
-
-export const ETAPES = [
-  {
-    titre: "Nous contacter",
-    texte: "Présentez-vous à la porteuse du programme.",
-  },
-  {
-    titre: "Choisir votre formule",
-    texte: "Bronze, Argent, Or, Diamant, ou un soutien en nature.",
-  },
-  {
-    titre: "Concrétiser",
-    texte: "Accord de partenariat et mise en place des contreparties.",
-  },
-] as const;
-
-/* ------------------------------------------------------------------ */
 /* Contact                                                             */
 /* ------------------------------------------------------------------ */
 
 export const QUI_PEUT_ECRIRE =
-  "Étudiant, parent, entreprise ou institution : venez voir, rejoignez-nous ou soutenez nos projets.";
+  "Étudiant, parent, entreprise ou institution : venez voir, rejoignez-nous ou posez-nous vos questions.";
 
 export const PROFILS = [
   { value: "etudiant", label: "Étudiant" },
@@ -385,7 +245,6 @@ export const INTERETS = [
   { value: "to-tonga", label: "To Tonga" },
   { value: "salle-de-classe", label: "La salle de classe" },
   { value: "sommet", label: "Le Sommet" },
-  { value: "partenariat", label: "Un partenariat" },
   { value: "equipe", label: "Rejoindre l'équipe" },
   { value: "ambassadeur", label: "Devenir ambassadeur" },
   { value: "competences", label: "Proposer mes compétences" },
@@ -408,14 +267,6 @@ export const FAQ: { q: string; r: string }[] = [
   {
     q: "Comment rejoindre l'équipe ?",
     r: "Venez à une réunion du dimanche ou écrivez-nous.",
-  },
-  {
-    q: "Comment soutenir ?",
-    r: "Financier, en nature ou technique : voir la page Partenaires.",
-  },
-  {
-    q: "Où va mon soutien ?",
-    r: "Suivi transparent : fiches hebdomadaires, comptes rendus, bilans.",
   },
 ];
 
@@ -611,19 +462,6 @@ export const PARTICIPER: Participation[] = [
     texte: "Donnez un coup de main sur le terrain, en logistique ou en communication.",
     interet: "benevole",
   },
-  {
-    id: "projet",
-    titre: "Soutenir un projet",
-    texte: "Matériaux, transport, repas, outillage : un soutien en nature compte.",
-    interet: "partenariat",
-  },
-  {
-    id: "partenaire",
-    titre: "Devenir partenaire",
-    texte: "Quatre formules, de Bronze à Diamant.",
-    interet: "partenariat",
-    href: "/partenaires",
-  },
 ];
 
 /**
@@ -638,8 +476,3 @@ export const A_COMPLETER = [
   "Pourquoi et comment le projet est né : témoignage de la porteuse pour enrichir « Notre histoire ».",
   "Actualités : à publier dans src/site/actualites.ts (aucune pour l'instant).",
 ] as const;
-
-/** « 1 000 000 FCFA » avec des espaces insécables (le montant ne se coupe jamais en fin de ligne). */
-export function formatFcfa(n: number): string {
-  return `${n.toLocaleString("fr-FR").replace(/[\u202f\u00a0]/g, "\u00a0")}\u00a0FCFA`;
-}

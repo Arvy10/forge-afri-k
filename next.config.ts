@@ -18,6 +18,10 @@ const config: NextConfig = {
       ? [{ protocol: "https", hostname: supabaseHost, pathname: "/storage/v1/**" }]
       : [],
   },
+  async redirects() {
+    // L'ancienne page « Devenir partenaire » n'existe plus : les anciens liens mènent à l'accueil.
+    return [{ source: "/partenaires", destination: "/", permanent: false }];
+  },
   async headers() {
     return [
       {

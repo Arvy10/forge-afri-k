@@ -20,7 +20,6 @@ import {
   MISSION,
   NOTE_PRESENCES,
   ORIGINE,
-  PILIERS,
   POLES,
   PORTEUSE,
   PRESENTATION,
@@ -74,24 +73,6 @@ export default function QuiSommesNousPage() {
               <p className="s-title text-2xl leading-snug md:text-[1.7rem]">{MISSION}</p>
             </article>
           </R>
-        </div>
-      </section>
-
-      {/* Piliers */}
-      <section className="s-section !pt-4">
-        <div className="s-wrap">
-          <SectionHead eyebrow="Nos trois piliers" title="Ce que nous faisons, concrètement." />
-          <ol className="grid gap-5 md:grid-cols-3">
-            {PILIERS.map((p, n) => (
-              <R as="li" key={p.id} d={n}>
-                <article className="s-card s-card-hover h-full">
-                  <span className="s-title text-5xl text-[#e8620a]">{n + 1}</span>
-                  <h3 className="s-h3 mt-2">{p.titre}</h3>
-                  <p className="s-muted mt-2">{p.detail}</p>
-                </article>
-              </R>
-            ))}
-          </ol>
         </div>
       </section>
 

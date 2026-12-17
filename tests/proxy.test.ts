@@ -40,7 +40,6 @@ describe("accès aux pages et aux données : cookie signé obligatoire", () => {
       "/",
       "/qui-sommes-nous",
       "/programme",
-      "/partenaires",
       "/contact",
       "/sitemap.xml",
       "/contact/",
@@ -149,7 +148,7 @@ describe("espace équipe en pause (ESPACE_EQUIPE absent)", () => {
   });
 
   it("le site vitrine, lui, reste ouvert", async () => {
-    for (const path of ["/", "/programme", "/partenaires", "/contact", "/qui-sommes-nous"]) {
+    for (const path of ["/", "/programme", "/contact", "/qui-sommes-nous"]) {
       const res = await paused(path);
       expect(res.headers.get("x-middleware-rewrite"), path).toBeNull();
     }

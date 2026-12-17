@@ -10,7 +10,7 @@ import { FAQ, QUI_PEUT_ECRIRE } from "@/site/content";
 export const metadata: Metadata = {
   title: "Contact et participation",
   description:
-    "Écrivez à Forge Afri'K, venez à une réunion du dimanche à Pointe-Noire ou rejoignez le programme comme ambassadeur, bénévole ou partenaire.",
+    "Écrivez à Forge Afri'K, venez à une réunion du dimanche à Pointe-Noire ou rejoignez le programme comme ambassadeur ou bénévole.",
   alternates: { canonical: "/contact" },
 };
 
