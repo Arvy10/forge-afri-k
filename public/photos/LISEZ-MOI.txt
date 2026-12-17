@@ -1,0 +1,19 @@
+PHOTOS DU SITE — déposer ici les vraies photos de Forge Afri'K (aucune image inventée).
+
+Nom du fichier = emplacement sur le site (.webp, .jpg, .png ou .avif) :
+  hero                     Accueil, en haut (photo d'équipe)
+  salle-de-classe          Accueil et page Programme (projet de salle de classe)
+  marche                   Programme : marche culturelle
+  to-tonga                 Programme : To Tonga
+  sommet                   Programme : Sommet
+  porteuse                 Qui sommes-nous : portrait de Madzouka Fortunée Maryse
+  equipe                   Qui sommes-nous : photo d'équipe
+  lecon-2026               Réalisations : leçon d'architecture de mai 2026
+  seminaire-ambassadeurs   Réalisations : séminaires des ambassadeurs
+  tie-tie                  Réalisations : enquête de terrain à Tié-Tié
+
+Galerie : tout fichier (photo .webp/.jpg/.png ou vidéo .mp4/.webm) mis dans le dossier galerie/
+apparaît automatiquement dans la section « En images » de la page Qui sommes-nous.
+Légendes facultatives : galerie/legendes.json  ->  { "fichier.webp": "Légende" }
+
+Conseil : photos de 1600 px de large au plus, poids inférieur à 400 Ko (format .webp).

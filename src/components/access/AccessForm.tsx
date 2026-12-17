@@ -29,7 +29,7 @@ export function AccessForm({ suite }: { suite?: string }) {
       }}
     >
       <Link
-        href="/bienvenue"
+        href="/"
         className="text-ink-muted hover:text-ink -ml-1 inline-flex min-h-12 items-center gap-1.5 rounded-lg px-1 text-base font-medium"
       >
         <ArrowLeft aria-hidden className="size-4" />

@@ -1,5 +1,5 @@
 import { NextRequest } from "next/server";
-import { beforeAll, describe, expect, it } from "vitest";
+import { afterAll, beforeAll, describe, expect, it } from "vitest";
 import { proxy } from "@/proxy";
 import { signSessionToken } from "@/server/jwt";
 
@@ -10,6 +10,10 @@ const req = (path: string, cookie?: string) =>
 
 beforeAll(() => {
   process.env.SESSION_SECRET = SECRET;
+  process.env.ESPACE_EQUIPE = "1";
+});
+afterAll(() => {
+  delete process.env.ESPACE_EQUIPE;
 });
 
 describe("accès aux pages et aux données : cookie signé obligatoire", () => {
@@ -31,21 +35,36 @@ describe("accès aux pages et aux données : cookie signé obligatoire", () => {
     expect(new URL(res.headers.get("location")!).pathname).toBe("/acces");
   });
 
-  it("sans cookie, l'adresse « / » montre la présentation (réécriture, pas de redirection)", async () => {
-    const res = await proxy(req("/"));
-    expect(res.headers.get("location")).toBeNull();
-    expect(new URL(res.headers.get("x-middleware-rewrite")!).pathname).toBe("/bienvenue");
+  it("le site vitrine est public, sans cookie, et reste indexable", async () => {
+    for (const path of [
+      "/",
+      "/qui-sommes-nous",
+      "/programme",
+      "/partenaires",
+      "/contact",
+      "/sitemap.xml",
+      "/contact/",
+    ]) {
+      const res = await proxy(req(path));
+      expect(res.headers.get("location"), path).toBeNull();
+      expect(res.headers.get("x-middleware-rewrite"), path).toBeNull();
+      expect(res.headers.get("x-robots-tag"), path).toBeNull();
+    }
   });
 
-  it("la présentation est publique, mais pas les pages privées", async () => {
-    expect((await proxy(req("/bienvenue"))).headers.get("location")).toBeNull();
-    expect((await proxy(req("/equipe"))).headers.get("location")).not.toBeNull();
+  it("l'espace équipe est marqué « noindex »", async () => {
+    expect((await proxy(req("/accueil"))).headers.get("x-robots-tag")).toContain("noindex");
+    expect((await proxy(req("/acces"))).headers.get("x-robots-tag")).toContain("noindex");
   });
 
-  it("« / » montre la présentation aussi pour une personne connectée ; l'intérieur est à /accueil", async () => {
+  it("l'ancienne adresse /bienvenue n'existe plus", async () => {
+    expect((await proxy(req("/bienvenue"))).headers.get("location")).not.toBeNull();
+  });
+
+  it("« / » reste le site vitrine même pour une personne connectée ; l'intérieur est à /accueil", async () => {
     const token = await signSessionToken({ v: 1 }, SECRET);
     const root = await proxy(req("/", `pc_session=${token}`));
-    expect(new URL(root.headers.get("x-middleware-rewrite")!).pathname).toBe("/bienvenue");
+    expect(root.headers.get("x-middleware-rewrite")).toBeNull();
     const home = await proxy(req("/accueil", `pc_session=${token}`));
     expect(home.headers.get("x-middleware-rewrite")).toBeNull();
     expect(home.headers.get("location")).toBeNull();
@@ -102,5 +121,37 @@ describe("accès aux pages et aux données : cookie signé obligatoire", () => {
     const res = await proxy(req("/equipe", `pc_session=${token}`));
     process.env.SESSION_SECRET = SECRET;
     expect(res.status).toBe(307);
+  });
+});
+
+describe("espace équipe en pause (ESPACE_EQUIPE absent)", () => {
+  const paused = async (path: string, cookie?: string) => {
+    const saved = process.env.ESPACE_EQUIPE;
+    delete process.env.ESPACE_EQUIPE;
+    try {
+      return await proxy(req(path, cookie));
+    } finally {
+      process.env.ESPACE_EQUIPE = saved;
+    }
+  };
+
+  it("les adresses de l'espace équipe répondent « introuvable », même avec un cookie valide", async () => {
+    const token = await signSessionToken({ v: 1 }, SECRET);
+    for (const path of ["/accueil", "/acces", "/calendrier", "/qui-es-tu", "/calendrier/export"]) {
+      for (const cookie of [undefined, `pc_session=${token}`]) {
+        const res = await paused(path, cookie);
+        expect(res.headers.get("location"), path).toBeNull();
+        expect(new URL(res.headers.get("x-middleware-rewrite")!).pathname, path).toBe(
+          "/espace-equipe-en-pause",
+        );
+      }
+    }
+  });
+
+  it("le site vitrine, lui, reste ouvert", async () => {
+    for (const path of ["/", "/programme", "/partenaires", "/contact", "/qui-sommes-nous"]) {
+      const res = await paused(path);
+      expect(res.headers.get("x-middleware-rewrite"), path).toBeNull();
+    }
   });
 });

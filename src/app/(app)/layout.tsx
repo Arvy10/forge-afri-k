@@ -1,3 +1,4 @@
+import type { Metadata } from "next";
 import { redirect } from "next/navigation";
 import { LiveRefresh } from "@/components/layout/LiveRefresh";
 import { MobileNav } from "@/components/layout/MobileNav";
@@ -7,6 +8,14 @@ import type { ShellUser } from "@/components/layout/UserCard";
 import { UnreadBanner } from "@/components/notifications/UnreadBanner";
 import { getInbox } from "@/server/notifications";
 import { requireSession } from "@/server/session";
+
+// Espace privé : jamais pré-calculé à la construction (il dépend du cookie de chaque personne).
+export const dynamic = "force-dynamic";
+
+export const metadata: Metadata = {
+  description: "Espace de travail privé du pôle Communication & Réseau de Forge Afri'K.",
+  robots: { index: false, follow: false },
+};
 
 export default async function AppLayout({ children }: { children: React.ReactNode }) {
   const auth = await requireSession();

@@ -1,5 +1,14 @@
+import type { Metadata } from "next";
 import { Gear } from "@/components/ui/Gear";
 import { LogoPlate } from "@/components/ui/Logo";
+
+// Espace privé : jamais pré-calculé à la construction (il dépend du cookie de chaque personne).
+export const dynamic = "force-dynamic";
+
+export const metadata: Metadata = {
+  description: "Espace de travail privé du pôle Communication & Réseau de Forge Afri'K.",
+  robots: { index: false, follow: false },
+};
 
 /** Écrans d'entrée (code d'accès, « Qui es-tu ? ») : fond vert, logo, une seule carte au centre. */
 export default function EntryLayout({ children }: { children: React.ReactNode }) {

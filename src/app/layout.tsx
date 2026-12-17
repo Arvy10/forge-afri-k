@@ -1,6 +1,5 @@
 import type { Metadata, Viewport } from "next";
 import { Inter, Space_Grotesk } from "next/font/google";
-import { cookies } from "next/headers";
 import "./globals.css";
 
 const inter = Inter({ subsets: ["latin"], variable: "--font-inter", display: "swap" });
@@ -10,10 +9,10 @@ const spaceGrotesk = Space_Grotesk({
   display: "swap",
 });
 
+// Le site vitrine (groupe « (site) ») définit son propre titre et reste indexable ;
+// l'espace équipe pose « noindex » dans ses propres mises en page.
 export const metadata: Metadata = {
-  title: { default: "Forge Afri'K · Pôle Communication & Réseau", template: "%s · Forge Afri'K" },
-  description: "Espace de travail privé du pôle Communication & Réseau de Forge Afri'K.",
-  robots: { index: false, follow: false },
+  title: { default: "Forge Afri'K", template: "%s · Forge Afri'K" },
 };
 
 export const viewport: Viewport = {
@@ -22,18 +21,24 @@ export const viewport: Viewport = {
   themeColor: "#f6f1e4",
 };
 
-export default async function RootLayout({ children }: { children: React.ReactNode }) {
-  const theme = (await cookies()).get("theme")?.value;
-  // Clair par défaut : le sombre n'est actif que si la personne l'a choisi.
-  const dataTheme = theme === "dark" ? "dark" : "light";
+/**
+ * Thème de l'espace équipe : clair par défaut ; le sombre n'est actif que si la personne l'a choisi
+ * (cookie « theme »). Lu côté navigateur pour que les pages publiques restent statiques et rapides.
+ */
+const THEME_SCRIPT = `try{if(/(?:^|; )theme=dark(?:;|$)/.test(document.cookie))document.documentElement.dataset.theme="dark"}catch(e){}`;
+
+export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
     <html
       lang="fr"
-      data-theme={dataTheme}
+      data-theme="light"
       data-scroll-behavior="smooth"
       className={`${inter.variable} ${spaceGrotesk.variable}`}
       suppressHydrationWarning
     >
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: THEME_SCRIPT }} />
+      </head>
       <body>{children}</body>
     </html>
   );

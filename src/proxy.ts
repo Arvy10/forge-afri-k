@@ -1,40 +1,67 @@
 import { NextResponse, type NextRequest } from "next/server";
+import { SITE_PATHS } from "./site/config";
 import { SESSION_COOKIE, verifySessionToken } from "./server/jwt";
 
-/** Pages accessibles sans code : la présentation et l'écran du code d'accès. Tout le reste est privé. */
-const PUBLIC_PATHS = ["/acces", "/bienvenue"];
+/** Pages du site vitrine : publiques, indexables, sans session. */
+const SITE_ROUTES = new Set([...SITE_PATHS, "/actualites", "/sitemap.xml"]);
+
+/** Dans l'espace équipe, seul l'écran du code d'accès est public ; tout le reste est privé. */
+const PUBLIC_TEAM_PATHS = ["/acces"];
+
+/** Adresse sans « / » final (sauf la racine). */
+export function normalizePath(pathname: string): string {
+  return pathname.length > 1 ? pathname.replace(/\/+$/, "") : pathname;
+}
+
+export function isSitePath(pathname: string): boolean {
+  return SITE_ROUTES.has(normalizePath(pathname));
+}
 
 /**
- * Premier filtre : un jeton signé valide est exigé. (La version du code d'accès, stockée en base,
- * est vérifiée ensuite côté serveur par `getAuth()`.)
+ * L'espace équipe (tâches, calendrier…) est en pause tant que `ESPACE_EQUIPE` ne vaut pas « 1 » :
+ * ses adresses répondent alors « page introuvable » et rien n'est lu en base de données.
+ */
+export function teamSpaceEnabled(): boolean {
+  return process.env.ESPACE_EQUIPE === "1";
+}
+
+const noIndex = (res: NextResponse) => {
+  res.headers.set("X-Robots-Tag", "noindex, nofollow");
+  return res;
+};
+
+/**
+ * Premier filtre : le site vitrine est public ; l'espace équipe exige un jeton signé valide.
+ * (La version du code d'accès, stockée en base, est vérifiée ensuite côté serveur par `getAuth()`.)
  */
 export async function proxy(request: NextRequest) {
   const { pathname, search } = request.nextUrl;
-  const isPublic = PUBLIC_PATHS.some((p) => pathname === p || pathname.startsWith(`${p}/`));
+
+  if (isSitePath(pathname)) return NextResponse.next();
+
+  if (!teamSpaceEnabled()) {
+    const to = request.nextUrl.clone();
+    to.pathname = "/espace-equipe-en-pause";
+    to.search = "";
+    return noIndex(NextResponse.rewrite(to));
+  }
+
+  const isPublic = PUBLIC_TEAM_PATHS.some((p) => pathname === p || pathname.startsWith(`${p}/`));
   const claims = await verifySessionToken(
     request.cookies.get(SESSION_COOKIE)?.value,
     process.env.SESSION_SECRET,
   );
-
-  // Le lien de base du site (« / ») montre toujours la présentation, que la personne soit connectée ou non :
-  // l'intérieur du site a ses propres adresses (/accueil, /calendrier…). L'adresse reste « / ».
-  if (pathname === "/") {
-    const to = request.nextUrl.clone();
-    to.pathname = "/bienvenue";
-    return NextResponse.rewrite(to);
-  }
-
   if (!claims && !isPublic) {
     const to = request.nextUrl.clone();
     to.pathname = "/acces";
     to.search = `?suite=${encodeURIComponent(pathname + search)}`;
-    return NextResponse.redirect(to);
+    return noIndex(NextResponse.redirect(to));
   }
-  return NextResponse.next();
+  return noIndex(NextResponse.next());
 }
 
 export const config = {
   matcher: [
-    "/((?!_next/static|_next/image|favicon.ico|icon.png|apple-icon.png|brand/|.*\\.(?:svg|png|jpg|jpeg|webp|ico|txt|webmanifest)$).*)",
+    "/((?!_next/static|_next/image|favicon.ico|icon.png|apple-icon.png|brand/|photos/|.*\\.(?:svg|png|jpg|jpeg|webp|avif|gif|ico|txt|pdf|mp4|webm|webmanifest)$).*)",
   ],
 };
